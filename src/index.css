@@ -12,3 +12,29 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
 }
+
+.App-nav {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+}
+
+.App-tab {
+  padding: 12px 20px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.App-tab--active {
+  border-bottom-color: #1a73e8;
+  font-weight: 600;
+}
+
+.DigitalRubleCabinet {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 50px);
+  border: 0;
+}

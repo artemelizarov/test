@@ -33,3 +33,32 @@ describe("snapshot-test App component", () => {
     ).toMatchSnapshot();
   });
 });
+
+describe("digital ruble section", () => {
+  test("opens the cabinet in an iframe on tab click", () => {
+    mockAPICalls();
+    const wrapper = mount(
+      <Provider store={store}>
+        <App />
+      </Provider>
+    );
+
+    expect(wrapper.find("iframe.DigitalRubleCabinet").length).toBe(0);
+
+    wrapper
+      .find("button.App-tab")
+      .at(1)
+      .simulate("click");
+
+    const frame = wrapper.find("iframe.DigitalRubleCabinet");
+    expect(frame.length).toBe(1);
+    expect(frame.prop("src")).toMatch(/\/digital-ruble\/index\.html$/);
+    expect(wrapper.find(".CurrencyConverter").length).toBe(0);
+
+    wrapper
+      .find("button.App-tab")
+      .at(0)
+      .simulate("click");
+    expect(wrapper.find("iframe.DigitalRubleCabinet").length).toBe(0);
+  });
+});

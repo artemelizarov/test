@@ -31,6 +31,7 @@
     "deep-freeze": "0.0.1",
     "enzyme": "^3.8.0",
     "enzyme-adapter-react-16": "^1.8.0",
-    "enzyme-to-json": "^3.3.5"
+    "enzyme-to-json": "^3.3.5",
+    "http-proxy-middleware": "^0.18.0"
   }
 }
